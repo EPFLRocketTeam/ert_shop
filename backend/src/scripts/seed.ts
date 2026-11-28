@@ -15,9 +15,8 @@
  *  - region "Switzerland" (CH, CHF) using Stripe if STRIPE_API_KEY is set,
  *    otherwise the manual "system" provider (dev only - no real payment!)
  *  - tax region CH (no default rate - ERT is not VAT-registered, adjust if needed)
- *  - stock location "ERT - EPFL" with two shipping options:
- *      * Pickup at EPFL (free) - main option for the pre-order model
- *      * Swiss Post (flat CHF 9)
+ *  - stock location "ERT - EPFL" with one shipping option:
+ *      * Pickup at EPFL (free) - no delivery by post for now (CFO, Nov 2026)
  *  - publishable API key "ERT Webshop" linked to the default sales channel
  *  - a sample "ERT T-Shirt" product (CHF 40, sizes S-XL, pre-order /
  *    no inventory tracking) to test the purchase flow end-to-end
@@ -233,23 +232,6 @@ export default async function seedErtShop({ container }: ExecArgs) {
         prices: [
           { currency_code: "chf", amount: 0 },
           { region_id: region.id, amount: 0 },
-        ],
-        rules: storeRules,
-      },
-      {
-        name: "Swiss Post",
-        price_type: "flat",
-        provider_id: "manual_manual",
-        service_zone_id: fulfillmentSet.service_zones[0].id,
-        shipping_profile_id: shippingProfile.id,
-        type: {
-          label: "Swiss Post",
-          description: "Shipped by post once the batch arrives.",
-          code: "swiss-post",
-        },
-        prices: [
-          { currency_code: "chf", amount: 9 },
-          { region_id: region.id, amount: 9 },
         ],
         rules: storeRules,
       },

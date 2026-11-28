@@ -98,10 +98,10 @@ const ShippingInfoTab = () => {
         <div className="flex items-start gap-x-2">
           <FastDelivery />
           <div>
-            <span className="font-semibold">Pickup at EPFL or delivery</span>
+            <span className="font-semibold">Pickup at EPFL</span>
             <p className="max-w-sm">
-              Collect your order from the team on campus, or choose delivery by
-              Swiss Post at checkout.
+              Collect your order from the team on campus once the batch
+              arrives. We don&apos;t ship by post for now.
             </p>
           </div>
         </div>
