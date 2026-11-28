@@ -8,8 +8,8 @@ Online merch shop for the EPFL Rocket Team - `shop.epflrocketteam.ch`.
 | Storefront | `storefront/` | Medusa's official Next.js starter |
 | Payments | - | Stripe (ERT account), via Medusa's built-in Stripe provider |
 
-Shop setup (seeded by `backend/src/scripts/seed.ts`): one region **Switzerland / CHF**, shipping
-options **Pickup at EPFL** (free) and **Swiss Post** (CHF 9), and a sample "ERT T-Shirt" (CHF 40,
+Shop setup (seeded by `backend/src/scripts/seed.ts`): one region **Switzerland / CHF**, one
+shipping option **Pickup at EPFL** (free; no delivery by post for now), and a sample "ERT T-Shirt" (CHF 40,
 pre-order: no stock tracking). Real products are managed from the admin dashboard.
 
 ## Local development

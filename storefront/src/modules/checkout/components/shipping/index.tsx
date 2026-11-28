@@ -80,6 +80,12 @@ const Shipping: React.FC<ShippingProps> = ({
 
   const hasPickupOptions = !!_pickupMethods?.length
 
+  // ERT: pickup at EPFL is currently the only option - no need to make people choose
+  const singleOption =
+    (_shippingMethods?.length ?? 0) + (_pickupMethods?.length ?? 0) === 1
+      ? (_shippingMethods?.[0] ?? _pickupMethods?.[0])
+      : undefined
+
   useEffect(() => {
     setIsLoadingPrices(true)
 
@@ -148,6 +154,22 @@ const Shipping: React.FC<ShippingProps> = ({
     setError(null)
   }, [isOpen])
 
+  useEffect(() => {
+    if (
+      isOpen &&
+      singleOption &&
+      !singleOption.insufficient_inventory &&
+      !cart.shipping_methods?.length &&
+      !shippingMethodId
+    ) {
+      handleSetShippingMethod(
+        singleOption.id,
+        _pickupMethods?.length ? "pickup" : "shipping"
+      )
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, singleOption?.id])
+
   return (
     <div className="bg-ui-bg-base">
       <div className="flex flex-row items-center justify-between mb-6">
@@ -186,10 +208,12 @@ const Shipping: React.FC<ShippingProps> = ({
           <div className="grid">
             <div className="flex flex-col">
               <span className="font-medium txt-medium text-ui-fg-base">
-                Shipping method
+                {singleOption ? "Pickup" : "Shipping method"}
               </span>
               <span className="mb-4 text-ui-fg-muted txt-medium">
-                How would you like you order delivered
+                {singleOption
+                  ? "Orders are collected from the team at EPFL once the batch arrives."
+                  : "How would you like your order delivered?"}
               </span>
             </div>
             <div data-testid="delivery-options-container">
