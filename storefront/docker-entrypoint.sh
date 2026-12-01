@@ -2,6 +2,12 @@
 set -e
 YARN="node .yarn/releases/yarn-4.12.0.cjs"
 
+# 0. While we wait for the backend and build (the slow part of a deploy),
+#    serve the ERT "back in a moment" page on port 8000 instead of letting
+#    Traefik show a bare "Bad Gateway". Stopped right before `next start`.
+node maintenance/server.js &
+MAINTENANCE_PID=$!
+
 # 1. Publishable API key: from env if given, otherwise from the file the
 #    backend writes on start (shared volume), waiting for it if needed.
 if [ -z "$NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY" ] && [ -n "$PUBLISHABLE_KEY_FILE" ]; then
@@ -24,5 +30,9 @@ if [ ! -f .next/BUILD_ID ] || [ "$(cat .next/.env-stamp 2>/dev/null)" != "$STAMP
   $YARN build
   printf '%s' "$STAMP" > .next/.env-stamp
 fi
+
+# Free port 8000 for Next.js
+kill "$MAINTENANCE_PID" 2>/dev/null || true
+wait "$MAINTENANCE_PID" 2>/dev/null || true
 
 exec $YARN start
