@@ -29,7 +29,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
     <div>
       <div className="flex flex-col gap-y-2 txt-medium text-ui-fg-subtle ">
         <div className="flex items-center justify-between">
-          <span>Subtotal (excl. shipping and taxes)</span>
+          <span>Subtotal</span>
           <span data-testid="cart-subtotal" data-value={item_subtotal || 0}>
             {convertToLocale({ amount: item_subtotal ?? 0, currency_code })}
           </span>
@@ -56,12 +56,15 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
             </span>
           </div>
         )}
-        <div className="flex justify-between">
-          <span className="flex gap-x-1 items-center ">Taxes</span>
-          <span data-testid="cart-taxes" data-value={tax_total || 0}>
-            {convertToLocale({ amount: tax_total ?? 0, currency_code })}
-          </span>
-        </div>
+        {/* ERT is not VAT-registered: no tax line (and no "VAT included"). Shown only if a tax rate is ever configured. */}
+        {!!tax_total && (
+          <div className="flex justify-between">
+            <span className="flex gap-x-1 items-center ">Taxes</span>
+            <span data-testid="cart-taxes" data-value={tax_total}>
+              {convertToLocale({ amount: tax_total, currency_code })}
+            </span>
+          </div>
+        )}
       </div>
       <div className="h-px w-full border-b border-ui-border-base my-4" />
       <div className="flex items-center justify-between text-ui-fg-base mb-2 txt-medium ">
