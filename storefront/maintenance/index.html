@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Back in a moment | EPFL Rocket Team Shop</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  @font-face { font-family: Aspekta; font-weight: 200; src: url(/fonts/Aspekta-200.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: Aspekta; font-weight: 600; src: url(/fonts/Aspekta-600.woff2) format("woff2"); font-display: swap; }
+  :root { --red: #da291c; --text: #f6f6f6; --muted: #a9a9a9; --line: #333; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #000; color: var(--text);
+    font-family: Aspekta, system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 200;
+    display: grid; place-items: center; padding: 24px 16px; overflow: hidden;
+  }
+  main { width: 100%; max-width: 520px; text-align: center; position: relative; z-index: 1; }
+  .rocket { width: 72px; height: auto; margin: 0 auto 8px; display: block; animation: hover 3.2s ease-in-out infinite; }
+  .flame { transform-origin: 94px 345px; animation: flicker .18s ease-in-out infinite alternate; }
+  @keyframes hover { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+  @keyframes flicker { from { transform: scaleY(.75); opacity: .75 } to { transform: scaleY(1.1); opacity: 1 } }
+  .label { font-weight: 600; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--red); margin: 28px 0 12px; }
+  h1 { font-weight: 600; font-size: clamp(30px, 7vw, 46px); line-height: 1.08; margin: 0 0 16px; letter-spacing: -.01em; }
+  p { color: var(--muted); font-size: 17px; line-height: 1.55; margin: 0 auto; max-width: 400px; }
+  .status { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; padding: 10px 18px;
+            border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
+  .links { margin-top: 36px; font-size: 14px; display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
+  .links a { color: var(--text); text-decoration: none; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; font-size: 12px; }
+  .links a:hover { color: var(--red); }
+  .stars { position: fixed; inset: 0; pointer-events: none; opacity: .5;
+    background-image: radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 78% 14%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 34% 78%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 88% 66%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 56% 40%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 6% 88%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 66% 90%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 22% 50%, #fff 50%, transparent 51%); }
+  @media (prefers-reduced-motion: reduce) { .rocket, .flame, .dot { animation: none; } }
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main>
+  <svg class="rocket" viewBox="0 0 188 400" aria-hidden="true">
+    <path fill="#e20816" d="M2 170A374.6 374.6 0 0 1 94 .5A374.6 374.6 0 0 1 186 170L153.5 170A278.5 278.5 0 0 0 94 49.5A278.5 278.5 0 0 0 34.5 170Z"/>
+    <circle cx="94" cy="148.5" r="21.75" fill="#e20816"/>
+    <path fill="#fff" d="M90 136h8v9h9v8h-9v9h-8v-9h-9v-8h9z"/>
+    <path fill="#fff" d="M2 218H34V317L2 341Z"/>
+    <path fill="#fff" d="M78 218H110V317L94 343L78 317Z"/>
+    <path fill="#fff" d="M154 218H186V341L154 317Z"/>
+    <path class="flame" fill="#da291c" d="M80 348Q94 412 108 348Q94 364 80 348Z"/>
+  </svg>
+  <div class="label">EPFL Rocket Team Shop</div>
+  <h1>Refuelling.<br>Back in a moment.</h1>
+  <p>We're launching an update to the shop. This page reloads by itself as soon as we're back online.</p>
+  <div class="status" role="status"><span class="dot"></span><span id="msg">Update in progress…</span></div>
+  <div class="links">
+    <a href="https://epflrocketteam.ch">epflrocketteam.ch ↗</a>
+    <a href="https://www.instagram.com/epflrocketteam/">Instagram ↗</a>
+  </div>
+</main>
+<script>
+  // Poll until the real shop answers, then reload.
+  (function () {
+    var tries = 0
+    function check() {
+      tries++
+      fetch(location.href, { method: "HEAD", cache: "no-store" })
+        .then(function (r) { if (r.ok) location.reload(); else later() })
+        .catch(later)
+    }
+    function later() {
+      if (tries === 24) document.getElementById("msg").textContent = "Taking a little longer than usual…"
+      setTimeout(check, 5000)
+    }
+    setTimeout(check, 5000)
+  })()
+</script>
+</body>
+</html>
